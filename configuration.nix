@@ -147,15 +147,16 @@ in
    steam
    vulkan-tools
    mesa
+   pico-sdk
+   cmake
    python3
-   vscode-fhs
    gh
+   vscode-fhs
  ];
 
- #programs.vscode = {
-   #enable = true;
-   #package = pkgs.vscode.fhs;
- #};
+ environment.variables = {
+   PICO_SDK_PATH = "${pkgs.pico-sdk}/share/pico-sdk";
+ };
 
  virtualisation.virtualbox.host.enable = true;
  virtualisation.virtualbox.guest.enable = true;
@@ -189,6 +190,7 @@ in
  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
  system.stateVersion = "25.05"; # Did you read the comment?
  boot.kernelModules = [ "cdc_acm" ];
+ nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 }
 
